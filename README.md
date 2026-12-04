@@ -1,0 +1,556 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
+    <img alt="Lumobo" src="docs/logo/logo-light.svg" width="420">
+  </picture>
+</p>
+
+<h3 align="center">The HDR film lab in your pocket</h3>
+
+<p align="center">
+  Film simulations, real-optics light effects and a full HDR photo editor for Android.<br>
+  Runs entirely on your phone: <b>no internet permission, no account, no ads, 3&nbsp;MB.</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/amarsakore/lumobo/releases/latest"><img src="https://img.shields.io/github/v/release/amarsakore/lumobo?label=download&color=3C7BC0&style=flat-square" alt="Download"></a>
+  <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 10+">
+  <img src="https://img.shields.io/badge/Ultra%20HDR-Android%2014%2B-E8A23A?style=flat-square" alt="Ultra HDR on Android 14+">
+  <img src="https://img.shields.io/badge/internet-none-success?style=flat-square" alt="No internet permission">
+  <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin">
+  <img src="https://img.shields.io/badge/OpenGL%20ES-3.0-5586A4?style=flat-square&logo=opengl&logoColor=white" alt="OpenGL ES 3">
+  <img src="https://img.shields.io/badge/price-free-success?style=flat-square" alt="Free">
+</p>
+
+<p align="center">
+  <a href="#what-makes-it-different"><b>What's different</b></a> ·
+  <a href="#new-in-25"><b>New in 2.5</b></a> ·
+  <a href="#film-simulations"><b>Film simulations</b></a> ·
+  <a href="#hdr-explained"><b>HDR</b></a> ·
+  <a href="#light-effects"><b>Lens &amp; light</b></a> ·
+  <a href="#the-editor"><b>Editor</b></a> ·
+  <a href="#under-the-hood"><b>Under the hood</b></a> ·
+  <a href="#install"><b>Install</b></a>
+</p>
+
+<img src="docs/examples/hero.jpg" alt="Four photos finished in Lumobo: UltraMax 400 with an added light, flare and instant frame; Rose Film with an anamorphic streak; Aerochrome with a prism streak; a custom frame in the photo's own gradient" width="100%">
+<img src="docs/examples/gallery.jpg" alt="Four more: Positive Film with a date stamp, Acros with diffraction glints, Summer '99 with a date stamp, and a lens flare with ghosts and a halo ring" width="100%">
+
+<p align="center"><sub>Real exports, shot and finished on a phone. Nothing here was touched on a computer.</sub></p>
+
+## What makes it different
+
+| | Usually | Lumobo |
+|---|---|---|
+| **Light effects** | Put sparkle or glow on anything white | Read the photo's **HDR gain map** to find real lights: one star per light, sized by how much light it gives. A white wall never sparkles. |
+| **Adding a light** | A sticker on top | A [light editor](#edit-lights): the light you tap in is treated like a real one, so stars, streaks, glow *and* flare respond to it. |
+| **Lens flare** | Stamped images | Ghost colours [computed from the physics](#lens-flare) of lens coatings. Move the light and the colours shift, as in glass. |
+| **HDR** | Edit in SDR, lose the HDR | Edit, view and export in **Ultra HDR**. The light your effects add shines above white too. |
+| **Pulling exposure down** | Clipped skies turn flat grey | Clipped light is [held back from the gain map](#editing-in-hdr), and darkening always darkens. |
+| **Removing an object** | Fixes the picture only | Fills the **HDR gain map as well**, so a removed lamp stops glowing on an HDR screen. |
+| **Film looks** | One filter over everything | A [film model](#the-film-model) per stock: tone curve, hue bands, dye density, lab scan, grain and halation. |
+| **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
+| **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
+
+## New in 2.5
+
+<img src="docs/screenshots/app-looks-lights.jpg" alt="Looks, the light editor, lens flare and glow" width="100%">
+
+- **Light editor.** Tap to add lights, set each one's size, drag them, erase lights and stars, and switch lens effects while you do it. Every light is its own undo step; save or discard when you're done.
+- **Lens flare.** Five lens types with ghosts, halo ring, glare and aperture blades, from the photo's brightest light or one you place.
+- **22 more looks** in two new families, Vivo and OPPO: 125 in all.
+- **Remove, Blur, Pixelate and Resize.** Paint out objects, hide number plates and faces, export at an exact size.
+- **Frames with your photo's colours.** Any colour, a gradient made of the photo's own colours, or the photo blurred, on Gallery mat, Instant, Instax Mini and a Custom frame with any shape and padding.
+- **Rounded corners** (continuous, not circular), live in Crop.
+- **Date stamp** in four drawn styles, any colour, six formats. Drag it anywhere.
+- **History.** Hold Undo for every step with its date and time, and jump to any of them.
+- **Projects and a bin.** Edits are saved as you go; deleted ones wait 7, 30 or 60 days.
+- **HDR exposure fixed.** Lowering Exposure on some HDR photos made them brighter. It now always darkens.
+- **Zoom to 20×**, smoother tabs, back navigation that remembers where you were, and one layout grid across the app.
+
+<details>
+<summary><b>More screens</b></summary>
+<br>
+<img src="docs/screenshots/app-finish.jpg" alt="Frames, date stamp, crop and history" width="100%">
+<img src="docs/screenshots/app-tools.jpg" alt="Light, color grading, lens and remove" width="100%">
+</details>
+
+## Film simulations
+
+**125 looks in 13 families**, from slide and negative stocks to cinema, instant, black & white, compact cameras and phone styles. They aren't filters: each look is a small model of how a film responds to light.
+
+### The film model
+
+Each look is a small recipe, evaluated in five steps:
+
+1. **Exposure and white balance** in linear light, with a soft shoulder instead of hard clipping.
+2. **Tone curve** that blends a per-channel response (a film's colour crossover) with a luminance-preserving one (stable hues).
+3. **Colour** in OKLCh: tone-dependent saturation and hue bands that shift, saturate or darken specific colours.
+4. **Casts** in shadows, mids and highlights, mostly on near-neutral tones.
+5. **Gamut mapping** at constant lightness and hue, then **print levels** for faded blacks or creamy whites.
+
+Slide films build dye density: saturated colours get darker, not brighter. Negative films get a gentle lab scan: exposure and balance are read first, as a minilab would. Looks are checked against a ColorChecker chart for contrast, casts, saturation and skin, sky and foliage hues.
+
+### Before / after
+
+<table>
+  <tr>
+    <td><img src="docs/examples/split-sunset.jpg" alt="Kodachrome 64 before and after"></td>
+    <td><img src="docs/examples/split-negative-film.jpg" alt="GR Negative Film before and after"></td>
+    <td><img src="docs/examples/split-classic-chrome.jpg" alt="Classic Chrome before and after"></td>
+    <td><img src="docs/examples/split-velvia.jpg" alt="Velvia before and after"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Kodachrome 64</sub></td>
+    <td align="center"><sub>GR Negative Film</sub></td>
+    <td align="center"><sub>Classic Chrome</sub></td>
+    <td align="center"><sub>Velvia</sub></td>
+  </tr>
+</table>
+
+### The look library
+
+The grids show colour only; grain, halation, lens effects and frames come on top in the app. Open a family:
+
+<details open>
+<summary><b>Vibes: moody analog recipes</b> · 9 looks</summary>
+<br>
+
+<img src="docs/examples/grid-vibes.jpg" alt="Vibes: moody analog recipes" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **Daydream** | `DRM` | Soft pastel warmth, glowing highlights and a stray red leak. |
+| **Basement Tape** | `BT` | Late-night snapshot. Teal shadows, amber glow, heavy corners. |
+| **Summer '99** | `S99` | Point-and-shoot holiday prints. Sunny, saturated, date-stamped. |
+| **Night Drive** | `ND` | Neon-soaked and cinematic. Cyan night, glowing red halos. |
+| **Golden Hour** | `GH` | Late sun forever. Honeyed highlights and a warm haze. |
+| **Blue Hour** | `BH` | Cool, quiet and a little melancholic. |
+| **Faded Memory** | `FM` | A print left in the sun. Washed, creamy and nostalgic. |
+| **Rose Film** | `RF` | Experimental stock with rosy highlights and cool shadows. |
+| **Noir** | `NOIR` | Hard-boiled black & white with glowing highlights. |
+
+</details>
+
+<details>
+<summary><b>Fujifilm simulations and film stocks</b> · 22 looks</summary>
+<br>
+
+<img src="docs/examples/grid-fujifilm.jpg" alt="Fujifilm simulations and film stocks" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **Provia** | `STD` | Standard. Faithful colour with a gentle slide-film punch. |
+| **Velvia** | `V` | Vivid. Saturated landscape slide film with deep blacks and rich skies. |
+| **Astia** | `S` | Soft. Gentle tonality for skin, while keeping skies vivid. |
+| **Classic Chrome** | `CC` | Documentary slide look. Muted colour, hard shadows, deep teal skies. |
+| **Classic Neg** | `NC` | Superia-inspired. Hard contrast, teal shadows, warm highlights, magenta reds. |
+| **Nostalgic Neg** | `NN` | 70s American colour. Amber highlights, soft roll-off, rich shadows. |
+| **Reala Ace** | `RA` | Faithful colour with a crisp, hard tonality. |
+| **Pro Neg Hi** | `NH` | Portrait negative with a little extra contrast. |
+| **Pro Neg Std** | `NS` | Soft studio negative. Low contrast, natural, flattering skin. |
+| **Eterna** | `ET` | Motion-picture stock. Flat, low saturation, teal shadows. |
+| **Eterna Bleach** | `EB` | Skipped-bleach cinema process. Silver-retained, harsh and desaturated. |
+| **Acros** | `A` | Fine-grain black & white with rich, deep tonality. |
+| **Acros + R** | `A+R` | Acros through a red filter. Dark dramatic skies, bright skin. |
+| **Acros + Ye** | `A+Y` | Acros through a yellow filter. Gently deepened skies. |
+| **Acros + G** | `A+G` | Acros through a green filter. Smooth skin, lighter foliage. |
+| **Sepia** | `SEP` | Warm brown-toned monochrome. |
+| **Superia 400** | `S400` | Fuji's consumer classic. Cool greens and that tell-tale cyan shadow. |
+| **Pro 400H** | `400H` | Wedding-photographer favourite. Airy, minty greens, soft pastel skin. |
+| **Fujicolor C200** | `C200` | Cheap and cheerful. Slightly green, a little grainy, very lovable. |
+| **Monochrome** | `FMO` | Fujifilm's standard black & white. Neutral, faithful grey tones. |
+| **Natura 1600** | `N16` | Low-light legend. Cool, clean shadows and natural skin under any light. |
+| **Pro 160NS** | `160` | Soft studio negative. Natural skin, gentle greens, airy highlights. |
+
+</details>
+
+<details>
+<summary><b>Ricoh GR image controls</b> · 8 looks</summary>
+<br>
+
+<img src="docs/examples/grid-ricoh.jpg" alt="Ricoh GR image controls" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **GR Standard** | `STD` | The GR's clean, crisp default rendering. |
+| **Positive Film** | `PF` | Slide film punch. Warm, saturated, contrasty with yellow-tinted highlights. |
+| **Negative Film** | `NF` | Low-contrast print look. Faded cyan blacks, muted colour. |
+| **Hi-Contrast B&W** | `HC` | The GR street classic. Gritty, crushed and graphic. |
+| **Bleach Bypass** | `BB` | Desaturated, metallic and contrasty. |
+| **Retro** | `RT` | Faded and warm, like an old print in a shoebox. |
+| **Cross Process** | `XP` | Slide film in negative chemistry. Yellow-green highs, blue shadows. |
+| **Hi-Key** | `HK` | Bright, airy and soft. |
+
+</details>
+
+<details>
+<summary><b>Kodak</b> · 13 looks</summary>
+<br>
+
+<img src="docs/examples/grid-kodak.jpg" alt="Kodak" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **Portra 400** | `P400` | The portrait standard. Warm skin, soft contrast, pastel greens. |
+| **Portra 160** | `P160` | Finer and cooler than 400. Clean pastel daylight. |
+| **Portra 800** | `P800` | Pushed portrait stock. Warmer, richer and grainier. |
+| **Ektar 100** | `E100` | The world's finest-grain colour negative. Ultra-saturated and punchy. |
+| **Gold 200** | `G200` | Golden-hour in a box. Warm yellows and nostalgic sunshine. |
+| **ColorPlus 200** | `CP` | Budget everyday film. Warm, slightly soft, honest. |
+| **UltraMax 400** | `UM` | Consumer all-rounder. Saturated reds and warm daylight. |
+| **Kodachrome 64** | `KR` | The legendary slide film. Deep reds, dense blacks, timeless warmth. |
+| **Ektachrome E100** | `E6` | Modern slide film. Clean, cool and vivid blues. |
+| **Tri-X 400** | `TX` | The photojournalist's B&W. Punchy contrast, honest grain. |
+| **T-Max 100** | `TMX` | Tabular-grain B&W. Smooth, sharp and modern. |
+| **Pro Image 100** | `PI` | Warm portrait stock made for hot climates. Gentle contrast, golden skin. |
+| **Aerochrome** | `AERO` | Infrared false colour. Leaves turn crimson and pink, skies go deep blue. |
+
+</details>
+
+<details>
+<summary><b>Agfa</b> · 2 looks</summary>
+<br>
+
+<img src="docs/examples/grid-agfa.jpg" alt="Agfa" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **Vista 200** | `AV2` | Agfa's cheerful negative. Punchy reds, warm yellows, cyan-leaning skies. |
+| **Precisa 100** | `CT` | Agfa slide film. Cool, crisp and saturated with bright blues. |
+
+</details>
+
+<details>
+<summary><b>Cinema</b> · 7 looks</summary>
+<br>
+
+<img src="docs/examples/grid-cinema.jpg" alt="Cinema" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **CineStill 800T** | `800T` | Tungsten cine film without remjet. Cool cast and glowing red halation. |
+| **CineStill 50D** | `50D` | Daylight cine stock. Clean, crisp and saturated with a soft glow. |
+| **Vision3 250D** | `250D` | Hollywood daylight negative. Wide latitude, natural skin, gentle teal. |
+| **Vision3 500T** | `500T` | Night-time cine negative. Cool shadows, warm practical lights. |
+| **Blockbuster** | `T&O` | Teal and orange colour grade. Big, warm skin against cool shadows. |
+| **2383 Print** | `2383` | Kodak print film. Rich blacks, teal shadows, warm skin: the classic cinema finish. |
+| **Vision3 50D** | `V50` | Kodak's finest daylight motion-picture stock. Clean, wide latitude, natural colour. |
+
+</details>
+
+<details>
+<summary><b>Instant</b> · 4 looks</summary>
+<br>
+
+<img src="docs/examples/grid-instant.jpg" alt="Instant" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **Polaroid 600** | `600` | Instant integral film. Creamy whites, inky blue-black, dreamy colour. |
+| **SX-70** | `SX` | Vintage instant. Warm, washed-out and soft-focus. |
+| **Instax Mini** | `MINI` | Bright, poppy party instant with cool shadows. |
+| **Expired Polaroid** | `EXP` | Out-of-date instant film. Faded magenta and teal shifts, creamy lifted blacks. |
+
+</details>
+
+<details>
+<summary><b>Camera styles</b> · 7 looks</summary>
+<br>
+
+<img src="docs/examples/grid-cameras.jpg" alt="Camera styles" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **Disposable** | `QS` | Single-use flash camera. Warm, grainy, vignetted, date-stamped. |
+| **CCD Digicam** | `CCD` | Y2K compact digital. Cool, punchy, bright highlights with a CCD glow. |
+| **Leica M** | `M` | Rangefinder rendering. Dense blacks, warm mids, restrained greens. |
+| **Hasselblad** | `HNCS` | Natural colour solution. Smooth gradation and true-to-life skin. |
+| **Contax T2** | `T2` | Premium point-and-shoot on colour neg. Warm, sharp, contrasty. |
+| **Lomo LC-A** | `LCA` | Shoot from the hip. Saturated, contrasty, heavy vignette. |
+| **Toy Camera** | `TOY` | Plastic lens, leaky body. Dreamy glow, soft corners, light leaks. |
+
+</details>
+
+<details>
+<summary><b>Lomography</b> · 3 looks</summary>
+<br>
+
+<img src="docs/examples/grid-lomography.jpg" alt="Lomography" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **LomoChrome Purple** | `LCP` | Greens turn purple, blues turn teal, skin stays warm. |
+| **Metropolis** | `MET` | Desaturated urban film. Muted colour, punchy contrast, greenish shadows. |
+| **Color 800** | `L800` | Lomography's fast colour negative. Warm, punchy, saturated and grainy. |
+
+</details>
+
+<details>
+<summary><b>Ilford black & white</b> · 6 looks</summary>
+<br>
+
+<img src="docs/examples/grid-ilford.jpg" alt="Ilford black & white" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **HP5 Plus 400** | `HP5` | Versatile, forgiving B&W with classic medium grain. |
+| **FP4 Plus 125** | `FP4` | Fine-grain, medium-contrast B&W with lovely mid-tones. |
+| **Pan F Plus 50** | `PANF` | Slow, razor-fine B&W. Deep blacks and luminous highlights. |
+| **Delta 3200** | `D32` | Ultra-fast B&W. Bold, gritty grain for low light. |
+| **XP2 Super** | `XP2` | Chromogenic B&W. Smooth tones, almost no grain, gentle contrast. |
+| **SFX 200** | `SFX` | Extended-red B&W. Dark skies, glowing foliage and skin, a near-infrared feel. |
+
+</details>
+
+<details>
+<summary><b>iPhone-style filters</b> · 22 looks</summary>
+<br>
+
+<img src="docs/examples/grid-iphone.jpg" alt="iPhone-style filters" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **Vivid** | `VIV` | iPhone Photos filter. Punchy, saturated, bright colour. |
+| **Vivid Warm** | `VIVW` | Vivid with a warm, golden lift. |
+| **Vivid Cool** | `VIVC` | Vivid with crisp, cool blues. |
+| **Dramatic** | `DRA` | Deep contrast with restrained colour. |
+| **Dramatic Warm** | `DRAW` | Dramatic, with warm amber shadows and light. |
+| **Dramatic Cool** | `DRAC` | Dramatic, steely blue and moody. |
+| **Mono** | `MONO` | Clean, even black & white. |
+| **Silvertone** | `SLVR` | Bright, silvery B&W with a cool sheen. |
+| **Noir** | `NOIR` | High-contrast B&W with inky shadows. |
+| **Amber** | `AMB` | Photographic Style. A soft amber glow over skin and light. |
+| **Gold** | `GOLD` | Photographic Style. Rich golden warmth. |
+| **Rose Gold** | `ROSE` | Photographic Style. Warm with a gentle rose blush. |
+| **Neutral** | `NEUT` | Photographic Style. Neutralises warmth for true-to-life tones. |
+| **Cool Rose** | `CROS` | Photographic Style. Cool light with a hint of pink. |
+| **Rich Contrast** | `RICH` | Photographic Style. Deeper shadows, richer colour. |
+| **Vibrant** | `VIBR` | Photographic Style. Bright, lively colour. |
+| **Luminous** | `LUMI` | Photographic Style. Bright and airy with open shadows. |
+| **Quiet** | `QUIE` | Photographic Style. Soft, faded, muted calm. |
+| **Cozy** | `COZY` | Photographic Style. Warm, dim and intimate. |
+| **Ethereal** | `ETHR` | Photographic Style. Dreamy pastel softness. |
+| **Muted B&W** | `MBW` | Photographic Style. Gentle, low-contrast monochrome. |
+| **Stark B&W** | `SBW` | Photographic Style. Bold, graphic monochrome. |
+
+</details>
+
+<details>
+<summary><b>Vivo</b> · 11 looks</summary>
+<br>
+
+<img src="docs/examples/grid-vivo.jpg" alt="Vivo" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **Vivid** | `VVD` | vivo's Vivid style: bright, punchy HDR colour, open shadows and a deep blue sky. |
+| **Refined** | `VRF` | vivo Refined Color: natural, controlled colour and gentler HDR, closer to what your eyes saw. |
+| **ZEISS Natural** | `VZN` | ZEISS Natural Color: true hues, real shadows and depth, no extra punch. |
+| **Textured** | `VTX` | Drama and contrast: deeper shadows, firm midtones and slightly muted colour. |
+| **Sunlit** | `VSL` | Warm and airy, as on a sunny afternoon: golden light, soft shadows, glowing skin. |
+| **Porcelain** | `VPC` | Bright, clean and soft: porcelain-fair skin, gentle contrast and a cool, pale touch. |
+| **Positive** | `VPS` | Slide-film colour: rich and saturated, deep blacks, crisp blue skies. |
+| **Negative** | `VNG` | Colour-negative film: soft contrast, lifted blacks, warm light and teal shadows. |
+| **Humanistic Street** | `VHS` | For the street: hard contrast, quiet colour, cool shadows and a little grain. |
+| **Humanistic Portrait** | `VHP` | For people: warm, soft skin, gentle contrast and calm backgrounds. |
+| **Humanistic Lifestyle** | `VHL` | Everyday moments: bright, airy and slightly faded, with a soft warm tone. |
+
+</details>
+
+<details>
+<summary><b>OPPO</b> · 11 looks</summary>
+<br>
+
+<img src="docs/examples/grid-oppo.jpg" alt="OPPO" width="100%">
+
+| Look | Code | Character |
+|---|---|---|
+| **Hasselblad Natural** | `HNC` | Hasselblad Natural Colour: accurate, gentle colour with smooth highlights. |
+| **Hasselblad Standard** | `HST` | Hasselblad Standard: true-to-life colour with a little more contrast and depth. |
+| **Vibrant** | `HVB` | Bright and punchy, clear skies and lively greens, highlights kept smooth. |
+| **Vintage** | `HVT` | Faded and warm, like an old print: lifted blacks, muted colour, yellowed light. |
+| **Serenity** | `HSR` | Calm and cool: soft contrast, quiet blues and greens, a hushed mood. |
+| **Primrose** | `PRM` | Master Mode film look inspired by Portra: warm, flattering skin and soft pastel colour. |
+| **800T** | `O8T` | Master Mode's tungsten cinema film (CineStill 800T style): cool cast, red glow round lights. |
+| **Bold B&W** | `OBW` | Master Mode's black & white after Tri-X 400: high contrast and grain, made for the street. |
+| **Cold Flash CCD** | `CFC` | An early-2000s CCD camera with its flash: cool, crisp and contrasty, a cyan tint. |
+| **Warm Flash CCD** | `WFC` | An early-2000s CCD camera with its flash, warm: yellow light, punchy colour, bright faces. |
+| **XPAN** | `XPC` | XPAN mode, after the panoramic film camera: warm, contrasty slide-film colour. |
+
+</details>
+
+## HDR explained
+
+A normal photo stores light up to "white" and throws the rest away. The sun, a lamp and a sheet of paper all end up as the same 255. Modern phones save a second, small picture inside the JPEG: the **HDR gain map** (Ultra HDR, ISO 21496-1; ProXDR on OnePlus and OPPO). For every area it records how many times brighter the real scene was.
+
+Most apps use it only to display the photo. **Lumobo uses it to understand the light in the scene.**
+
+<img src="docs/examples/hdr-engine.jpg" alt="The photo, its HDR light map, the light sources found and the resulting star" width="100%">
+
+<sub><b>1</b> the photo · <b>2</b> its HDR light map · <b>3</b> the light sources found (ring = how much light) · <b>4</b> Twinkle at default settings: stars from the sun's reflection only, nothing on the leaves or the frame.</sub>
+
+```mermaid
+flowchart TD
+  A[JPEG from the camera] --> B[SDR picture]
+  A --> C[HDR gain map]
+  C --> D[Subtract the photo's<br/>typical lift]
+  D --> E[Light map]
+  E --> F[Light sources<br/>centre · energy · colour · shape]
+  B --> G[Film and edits<br/>on the GPU]
+  F --> H[Stars · streaks · glow · flare]
+  C --> I[Highlight recovery]
+  I --> G
+  G --> J[Finished SDR picture]
+  H --> J
+  C --> K[New gain map]
+  H --> K
+  J --> L[Ultra HDR JPEG]
+  K --> L
+```
+
+### Finding the lights
+
+1. **Rebuild the scene's light.** For each pixel, as the standard defines it:
+   `L = mix(log2 ratioMin, log2 ratioMax, G^gamma)`, `HDR = (SDR + ε_sdr) · 2^L − ε_hdr`.
+2. **Remove the camera's lift.** Cameras brighten the *whole* picture for its HDR version. Lumobo subtracts the photo's **median** boost, so only light standing above the scene counts:
+   `head = max(L − median(L), 0) · smoothstep(0.06, 0.3, Y)`.
+3. **Measure it.** `v = max(Y, 0.85 · max(R, G, B)) · 2^head`. The brightest channel counts, so a red neon sign or gold glints are lights too.
+4. **Separate it.** On a 384-pixel copy, each connected area above the bar is **one** light. The bar is the higher of "above white" and the scene's own 97th percentile, so paint, walls and sky never qualify. For each light it finds the centre (where the light is densest), total energy, core size, colour and shape: a tube or a light trail makes a fainter star than a point.
+5. **No gain map?** The light is estimated from what clipped *and* stands far above its wide surroundings, calibrated against real gain maps.
+
+<img src="docs/examples/hdr-maps.jpg" alt="HDR light maps of three photos" width="100%">
+
+<sub>Three photos and their light maps. Sunlit glass and petals glow; blue sky and white paint mostly don't.</sub>
+
+### Editing in HDR
+
+- **View.** The editor and viewer switch the window to HDR (Android 14+). Every preview carries the edited photo's own gain map, rendered by a second GPU pass. One button turns HDR view off.
+- **Export.** Ultra HDR JPEG: a normal photo everywhere, real highlights on HDR screens. Stars, streaks, bloom, halation and Glow are light, so they go into the gain map and shine above white.
+- **Highlight recovery.** When Exposure, Highlights or Whites come down, the brightest parts are held back by as much light as the gain map says they had, and never by as much as the slider takes away:
+  `out = in · 2^(−D) · 2^( w · min(head, 0.75 · D) )`, where `D` is the stops taken away and `w` fades the effect in near white. Clipped light gets its gradient back, and the picture always gets darker.
+- **HDR light** sets how much of the range the photo keeps. At 0 it's a plain SDR photo.
+- **Frames stay SDR.** A white border is never brighter than paper: the frame is written into the gain map at "no boost", and rounded corners are cut out of it too.
+
+## Light effects
+
+### Edit lights
+
+Open **Edit lights** from Lens or Glow, tap the top of a tower, a street lamp that was off, a candle. An added light gets its colour from the photo around it and joins the same list as the lights Lumobo found, so every effect treats it alike. Size goes from a quarter to four times the usual.
+
+### Lens flare
+
+A ghost is light reflected twice inside a lens. Its spectrum is the product of two surfaces' reflectances, so Lumobo computes those: thin-film interference in the coating (Abelès characteristic matrices, both polarisations) at the angle the light enters.
+
+| Lens | What you get |
+|---|---|
+| **Modern** | Broadband multi-coating: faint green and violet ghosts |
+| **Vintage** | Single quarter-wave MgF₂ layer: warm, purple and blue ghosts, a soft veil |
+| **Uncoated** | Bare glass, about 4 % per surface: bright white ghosts, lifted blacks |
+| **Anamorphic** | Oval blue ghosts |
+| **Halo** | A rainbow ring lit on the light's side |
+
+Ghosts, size, glare, halo ring, rainbow, coating colour and aperture blades are yours to set.
+
+### Glow
+
+<img src="docs/examples/glow-styles.jpg" alt="Six glow styles and the light that glows" width="100%">
+
+| Style | How it's made |
+|---|---|
+| **Bloom** | A two-scale, long-tailed haze. Each light keeps its own colour. |
+| **Diffusion** | Applied in front of the film, like glass: light leaves its place and spreads, energy kept. |
+| **Halation** | A red-orange halo hugging each light, as light bounces back through film. |
+| **Orton** | The photo screened with a brightened, softened copy of itself. |
+| **Motion** | Light trails off one side, as from a moving camera. |
+| **Streak** | Streaks through point lights, both ways. |
+
+**SHOW** previews only the light that glows, so Range and Spread can be set exactly.
+
+### Lens recipes
+
+<img src="docs/examples/lens-light.jpg" alt="Star filters, sunstars, diffraction and anamorphic streaks" width="100%">
+<img src="docs/examples/lens-optics.jpg" alt="Diffusion, soft focus, tilt-shift, swirl and fisheye" width="100%">
+
+| Recipe | The real thing | How Lumobo renders it |
+|---|---|---|
+| **Twinkle · Starburst · Sparkle** | Cross-screen star filters: a fine grating diffracts a small share of *all* light into spikes, visible only from light far brighter than the scene. | One star per detected light source: brightness from how far it outshines white, length from its density, rays with a power-law falloff `1/(1 + (k·t)²)` that start at the light's edge, as wide as its core (soft) or a fine tapering line (crisp). Red reaches ~6% further than blue, as diffraction scales with wavelength. |
+| **Sunburst** | An aperture "sunstar": each blade edge diffracts a thin, sharp ray. | Thin, long, crisp rays (Ray softness low). |
+| **Diffraction** | A grating that spreads light into spectra. | Each ray carries repeating diffraction orders, blue nearest the light through green and yellow to red, blended smoothly and fading outward. |
+| **Anamorphic · Amber Streak** | A cylindrical element stretches flare into a horizontal line; coatings set its colour. | A thin bright line through each light inside a broad soft band of the same colour; cool blue to warm amber. |
+| **Prism** | A prism filter splitting light into a rainbow streak. | The anamorphic streak spread into smoothly blended spectra. |
+| **Pro-Mist · Glimmer** | Black Pro-Mist: particles scatter a share of each light into a wide halo; black specks keep shadows deep. | Energy moves from highlights into a soft halo (the light itself eases), with only a faint veil, so blacks stay deep. Glimmer adds fine sparkles. |
+| **Soft Focus · Velvet** | Under-corrected spherical aberration lays a glowing, out-of-focus image over a sharp one. | A halo layer mixed **in light** over the sharp image, so highlights bloom and detail stays underneath. |
+| **Tilt-Shift** | A tilted plane of focus: blur grows steadily with distance from the sharp band. | Disc (bokeh) blur whose radius grows with distance from the band, averaged in light so bright points spread into soft discs. |
+| **Swirl · Helios 44 · Holga** | Cat's-eye vignetting and off-axis aberrations smear the image along circles round the centre. | Light gathered along the circle through each point, growing toward the corners; Helios adds colour fringing and vignette, Holga a soft toy-lens edge. |
+| **Fisheye · Circle Eye · Wide 24** | Fisheye and wide-angle projections. | A true tangent projection; the circular version maps the whole frame into the circle. |
+
+
+Stars and streaks have **Glint**, **Threshold**, **Star size**, **Rainbow**, **Ray softness** and **Star angle**, and come one per light source or from every sparkle.
+
+## The editor
+
+**Light** · exposure, contrast, highlights, shadows, whites, blacks, fade, HDR light, Auto, RGB curves  
+**Color** · temperature, tint, vibrance, saturation, skin tone, 8-band mixer, grading wheels  
+**Effects** · grain (amount, size, colour), halation, bloom, vignette, aberration, light leaks  
+**Detail** · texture, clarity, sharpen, dehaze, HDR, smooth gradients  
+**Lens** · 19 recipes, six glows, five flares, light editor  
+**Tools** · crop, straighten, perspective, corners, resize, remove, blur, pixelate  
+**Finish** · seven frames, date stamp, My looks
+
+### Detail without halos
+
+<img src="docs/examples/detail-halos.jpg" alt="Clarity, texture and sharpen at 100: a plain blur with halos beside the edge-aware version" width="100%">
+
+- **Clarity and Texture** compare each pixel with an edge-stopping (bilateral) mean, so a skyline never borrows brightness from the sky.
+- **Sharpen** finds edges with a Sobel filter, leaves skin and sky alone, and clamps to the 3×3 neighbourhood: it *can't* overshoot.
+- **HDR** uses a guided filter at full resolution.
+- **Smooth gradients** dissolves banding into fine noise while edges stay.
+
+### Made to be reliable
+
+- **Projects** save on every change and survive a force stop. Nothing reaches your gallery until you export.
+- **The whole undo history is kept**, named and dated, across restarts. A slider drag is one step.
+- **Edit again** any exported photo: its recipe travels inside the file. Update it or export a copy.
+- **Back up and restore** settings, looks and projects with their history to one file.
+- **Private exports.** Date, location and phone name are left out unless you turn them on.
+- **Light, dark and pitch-black themes**, Material You or seven accents.
+
+## Under the hood
+
+### The pipeline
+
+```mermaid
+flowchart TD
+  S[Photo + gain map] --> R[Remove · blur · pixelate<br/>on photo and gain map]
+  R --> L[Light analysis<br/>light map, light sources]
+  R --> W[Working passes, 640 px<br/>detail guides, halation, bloom, mist, glow]
+  L --> T[Stars, streaks, flare<br/>per light]
+  R --> M[Main pass<br/>exposure · detail · 64³ film LUT · colour · curves · lens · grain]
+  W --> M
+  T --> M
+  M --> O[Frame, corners, date stamp]
+  M --> G[Gain-map pass]
+  G --> X[Ultra HDR JPEG + recipe]
+  O --> X
+```
+
+- **One pipeline.** The preview and the full-resolution export run the same shaders. Glow passes have a fixed size, so both glow identically.
+- **Fast.** About 20–40 ms per preview on a modern phone. Light passes are cached by exactly what feeds them, so moving a colour slider doesn't recompute the light.
+- **Grain** is a tileable, gaussian-clumped noise field sized to the frame.
+- **Small.** 3 MB, with no image assets for the looks: they're all computed.
+
+## Install
+
+Download `Lumobo.apk` from the [latest release](https://github.com/amarsakore/lumobo/releases/latest) and open it on your phone (allow installs from your browser or file manager when asked). Android 10 or newer with OpenGL ES 3.0; HDR viewing and Ultra HDR export need Android 14 or newer.
+
+Lumobo collects nothing and has no internet access: see the [privacy policy](PRIVACY.md).
+
+## Disclaimer
+
+Fujifilm, Provia, Velvia, Astia, Acros, Eterna, Superia, Ricoh, GR, Kodak, Portra, Ektar, Kodachrome, Ektachrome, Tri-X, T-Max, CineStill, Polaroid, Instax, Ilford, Leica, Hasselblad, Contax, Lomo, Lomography, LomoChrome, Agfa, Apple, iPhone, vivo, ZEISS and OPPO are trademarks of their respective owners. Lumobo is an independent project and is not affiliated with or endorsed by any of them. The looks are original recreations of each film's or camera's well-known character. They contain no proprietary data.
+
+
+## License
+
+Free to download and use. © 2026 amarsakore, all rights reserved: see [LICENSE](LICENSE).
