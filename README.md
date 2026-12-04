@@ -1,7 +1,11 @@
 <p align="center">
+  <img src="docs/logo/icon.png" alt="Lumobo app icon" width="120">
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
-    <img alt="Lumobo" src="docs/logo/logo-light.svg" width="420">
+    <img alt="Lumobo" src="docs/logo/logo-light.svg" width="380">
   </picture>
 </p>
 
