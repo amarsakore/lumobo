@@ -8,8 +8,12 @@
 <h3 align="center">The HDR film lab in your pocket</h3>
 
 <p align="center">
-  Film simulations, real-optics light effects and a full HDR photo editor for Android.<br>
+  125 film looks, light effects that find the real lights in your photo, and a full Ultra HDR editor for Android.<br>
   Runs entirely on your phone: <b>no internet permission, no account, no ads, 3&nbsp;MB.</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/amarsakore/lumobo/releases/latest"><b>Download Lumobo.apk</b></a> · free · Android 10 or newer
 </p>
 
 <p align="center">
@@ -17,26 +21,80 @@
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 10+">
   <img src="https://img.shields.io/badge/Ultra%20HDR-Android%2014%2B-E8A23A?style=flat-square" alt="Ultra HDR on Android 14+">
   <img src="https://img.shields.io/badge/internet-none-success?style=flat-square" alt="No internet permission">
-  <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?style=flat-square&logo=kotlin&logoColor=white" alt="Kotlin">
-  <img src="https://img.shields.io/badge/OpenGL%20ES-3.0-5586A4?style=flat-square&logo=opengl&logoColor=white" alt="OpenGL ES 3">
+  <img src="https://img.shields.io/badge/looks-125-E8A23A?style=flat-square" alt="125 looks">
+  <img src="https://img.shields.io/badge/size-3%20MB-5586A4?style=flat-square" alt="3 MB">
   <img src="https://img.shields.io/badge/price-free-success?style=flat-square" alt="Free">
 </p>
 
 <p align="center">
+  <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#new-in-25"><b>New in 2.5</b></a> ·
+  <a href="#whats-new-in-253"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
   <a href="#the-editor"><b>Editor</b></a> ·
-  <a href="#under-the-hood"><b>Under the hood</b></a> ·
   <a href="#install"><b>Install</b></a>
+</p>
+
+<p align="center">
+  <img src="docs/play/1.jpg" width="24%" alt="Real light. Real film.">
+  <img src="docs/play/2.jpg" width="24%" alt="Any photo, developed like film: Velvia before and after">
+  <img src="docs/play/3.jpg" width="24%" alt="125 looks, modelled like film">
+  <img src="docs/play/4.jpg" width="24%" alt="It reads the HDR in your photo">
+  <img src="docs/play/5.jpg" width="24%" alt="Add light where you want it: the light editor and lens flare">
+  <img src="docs/play/6.jpg" width="24%" alt="Pro tools built in: curves and remove">
+  <img src="docs/play/7.jpg" width="24%" alt="Six kinds of glow">
+  <img src="docs/play/8.jpg" width="24%" alt="Offline. Private. 3 MB.">
 </p>
 
 <img src="docs/examples/hero.jpg" alt="Four photos finished in Lumobo: UltraMax 400 with an added light, flare and instant frame; Rose Film with an anamorphic streak; Aerochrome with a prism streak; a custom frame in the photo's own gradient" width="100%">
 <img src="docs/examples/gallery.jpg" alt="Four more: Positive Film with a date stamp, Acros with diffraction glints, Summer '99 with a date stamp, and a lens flare with ghosts and a halo ring" width="100%">
 
-<p align="center"><sub>Real exports, shot and finished on a phone. Nothing here was touched on a computer.</sub></p>
+<p align="center"><sub>Real screens and real exports, shot and finished on a phone. Nothing here was touched on a computer.</sub></p>
+
+## Everything it does
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**Film**
+- [125 looks in 13 families](#film-simulations): Fujifilm, Kodak, CineStill, Polaroid, Ilford, Ricoh GR, Lomography, Agfa, classic cameras, iPhone, Vivo, OPPO and moody Vibes
+- Each look is a film model, not a filter: tone curve, hue bands, dye density, lab scan
+- Grain, halation and bloom per film; save your own as **My looks**
+
+</td>
+<td width="50%" valign="top">
+
+**Light**
+- Finds the [real lights](#finding-the-lights) in the photo's HDR data: stars, streaks and glow land only where light is
+- [Light editor](#edit-lights): tap to add a light anywhere, and every effect treats it as real
+- [Lens flare](#lens-flare) from lens-coating physics, 19 [lens recipes](#lens-recipes), six [glows](#glow)
+
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+
+**Editor**
+- Exposure, curves, 8-band colour mixer, grading wheels, [detail without halos](#detail-without-halos)
+- Crop, straighten, perspective, rounded corners, resize
+- [Remove](#remove) objects, blur or pixelate faces and number plates
+- Frames in your photo's own colours, date stamps
+
+</td>
+<td width="50%" valign="top">
+
+**HDR and your photos**
+- [Edit, view and save Ultra HDR](#editing-in-hdr): highlights that really shine on HDR screens
+- Every step named and dated, kept with the project; edit any export again
+- Projects, a bin and full backup to one file
+- **No internet permission.** Nothing can leave your phone
+
+</td>
+</tr>
+</table>
 
 ## What makes it different
 
@@ -52,7 +110,18 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## New in 2.5
+## What's new in 2.5.3
+
+- **Faster editing on screens without HDR.** The preview skips the HDR layer those screens can't show. Exported photos are still Ultra HDR.
+- **One look for every tool.** All headers match, and Curves and My looks have a back arrow.
+- **Date stamps** show their formats with your photo's own date, and always use 0–9 digits, whatever the phone's language.
+- **Cleaner details** in the sliders, Remove, Settings and the look tiles.
+
+**2.5.2** put the photo and the controls side by side on tablets, foldables and in landscape, and keeps your edit open when the screen folds or resizes.
+
+<details>
+<summary><b>2.5: the light editor, lens flare and 22 more looks</b></summary>
+<br>
 
 <img src="docs/screenshots/app-looks-lights.jpg" alt="Looks, the light editor, lens flare and glow" width="100%">
 
@@ -62,15 +131,11 @@
 - **Remove, Blur, Pixelate and Resize.** Paint out objects, hide number plates and faces, export at an exact size.
 - **Frames with your photo's colours.** Any colour, a gradient made of the photo's own colours, or the photo blurred, on Gallery mat, Instant, Instax Mini and a Custom frame with any shape and padding.
 - **Rounded corners** (continuous, not circular), live in Crop.
-- **Date stamp** in four drawn styles, any colour, six formats. Drag it anywhere.
+- **Date stamp** in four drawn styles, any colour, six formats.
 - **History.** Hold Undo for every step with its date and time, and jump to any of them.
 - **Projects and a bin.** Edits are saved as you go; deleted ones wait 7, 30 or 60 days.
-- **HDR exposure fixed.** Lowering Exposure on some HDR photos made them brighter. It now always darkens.
 - **Zoom to 20×**, smoother tabs, back navigation that remembers where you were, and one layout grid across the app.
 
-<details>
-<summary><b>More screens</b></summary>
-<br>
 <img src="docs/screenshots/app-finish.jpg" alt="Frames, date stamp, crop and history" width="100%">
 <img src="docs/screenshots/app-tools.jpg" alt="Light, color grading, lens and remove" width="100%">
 </details>
@@ -497,6 +562,12 @@ Stars and streaks have **Glint**, **Threshold**, **Star size**, **Rainbow**, **R
 **Lens** · 19 recipes, six glows, five flares, light editor  
 **Tools** · crop, straighten, perspective, corners, resize, remove, blur, pixelate  
 **Finish** · seven frames, date stamp, My looks
+
+### Remove
+
+<img src="docs/examples/remove.jpg" alt="A crow on a sunset beach with floating debris, and the same photo with the debris removed" width="100%">
+
+Paint over what you don't want and it's filled in from its surroundings: in the picture *and* in the HDR gain map, so a removed lamp stops glowing on an HDR screen too. Tap for small spots, pinch to zoom for detail. **Blur** and **Pixelate** hide faces and number plates the same way.
 
 ### Detail without halos
 
