@@ -89,7 +89,7 @@
 **HDR and your photos**
 - [Edit, view and save Ultra HDR](#editing-in-hdr): highlights that really shine on HDR screens
 - Every step named and dated, kept with the project; edit any export again
-- Projects, a bin and full backup to one file
+- Every edit kept in Laboratory, a bin and full backup to one file
 - **No internet permission.** Nothing can leave your phone
 
 </td>
@@ -110,14 +110,19 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.5.3
+## What's new in 2.5.4
 
-- **Faster editing on screens without HDR.** The preview skips the HDR layer those screens can't show. Exported photos are still Ultra HDR.
-- **One look for every tool.** All headers match, and Curves and My looks have a back arrow.
-- **Date stamps** show their formats with your photo's own date, and always use 0–9 digits, whatever the phone's language.
-- **Cleaner details** in the sliders, Remove, Settings and the look tiles.
+Made fast and smooth on older phones. Measured on a Redmi Note 11 (Snapdragon 680), [details below](#fast-on-older-phones).
 
-**2.5.2** put the photo and the controls side by side on tablets, foldables and in landscape, and keeps your edit open when the screen folds or resizes.
+- **Opens about twice as fast.** A project shows its first frame in about half a second, down from 1.1–1.5 s.
+- **Smooth editing.** Sliders, wheels and brushes stay fluid, and zooming in sharpens to full detail.
+- **Compare any tool.** Every panel has a compare button that shows the photo without that tool's changes.
+- **Lens, Glow and Flare** have Reset, and each look keeps its own settings.
+- **Laboratory.** Projects are now called Laboratory, and open straight on the edit. Leaving can discard this session's changes.
+- **Film previews** take the photo's shape: wide photos get smaller tiles, so more films fit across.
+- **Fixes and polish.** Frames round tall photos no longer crash, the date stamp defaults to DD MM YY, and buttons match everywhere.
+
+**2.5.3** made editing faster on screens without HDR, matched every tool's header and fixed date stamps. **2.5.2** put the photo and the controls side by side on tablets, foldables and in landscape.
 
 <details>
 <summary><b>2.5: the light editor, lens flare and 22 more looks</b></summary>
@@ -580,12 +585,33 @@ Paint over what you don't want and it's filled in from its surroundings: in the 
 
 ### Made to be reliable
 
-- **Projects** save on every change and survive a force stop. Nothing reaches your gallery until you export.
+- **Laboratory** keeps every edit as a project, saved on every change and safe across a force stop. Nothing reaches your gallery until you export.
 - **The whole undo history is kept**, named and dated, across restarts. A slider drag is one step.
 - **Edit again** any exported photo: its recipe travels inside the file. Update it or export a copy.
 - **Back up and restore** settings, looks and projects with their history to one file.
 - **Private exports.** Date, location and phone name are left out unless you turn them on.
 - **Light, dark and pitch-black themes**, Material You or seven accents.
+
+### Fast on older phones
+
+Lumobo is tuned on a Redmi Note 11 (Snapdragon 680, Adreno 610), a 2022 phone, with 12 MP Ultra HDR photos.
+
+- **A decode across every core.** A camera JPEG is decoded at the nearest power-of-two size in its own colour space (often Display P3). One pass then turns it upright, scales it to the working size and converts it to sRGB, split into bands across all cores. The Ultra HDR gain map is carried along. This is about twice as fast as Android's ImageDecoder, which converts colour on a single core.
+- **A preview cache.** The working copy of recently opened photos is kept as raw pixels with its gain map, checked against the file's size and change time. On reopen it is memory-mapped back, so a project skips the JPEG decode entirely.
+- **Everything at once on open.** The recipe, the undo history, the capture date and the thumbnail load in parallel. The picture goes to the GPU straight from the background thread, and the last tile you saw shows at once from memory while the first frame renders.
+- **Light analysis off the critical path.** The light map, which finds real lights in the gain map, is built on its own thread with parallel row passes, lookup tables instead of power functions, and quickselect instead of sorting. The first frame doesn't wait for it.
+- **Shaders compiled at launch.** Android drops its shader cache on every app update. Lumobo compiles the GPU programs your recent projects need while the app starts, so opening one doesn't stall on the compiler.
+- **Film strip from colour tables.** Each film preview is a 17³ 3D LUT applied with trilinear interpolation. Each pixel's lattice cell and weights are worked out once and shared by every look, and the tiles are spread across cores.
+- **Rendering that leaves room for the screen.** The editor renders on a low-priority GL context, in bands with a flush between them, so the phone's own drawing and touch handling get in between. Frames are half-size while a slider moves and full-size when it stops. Zooming in develops a sharper copy at the size the zoom needs, capped by the phone's memory and to about half a second of its GPU time.
+- **Compiled ahead of time.** A baseline profile ships with the app, so it runs compiled code from the first launch instead of warming up over days.
+
+| Redmi Note 11 | Before | 2.5.4 |
+|---|---|---|
+| Open a project, to first frame | 1.1–1.5 s | 0.56 s |
+| Decode a 12 MP Ultra HDR photo for editing | 530–630 ms | 210–360 ms |
+| GPU setup before the first frame | 225–280 ms | 35–55 ms |
+| Film strip, 126 previews | 2.7 s | 0.43 s |
+| Shader compile on the first open after an update | 310 ms | done at launch |
 
 ## Under the hood
 
