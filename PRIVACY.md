@@ -1,12 +1,12 @@
 # Lumobo privacy policy
 
-_Last updated: 21 November 2026_
+_Last updated: 5 December 2026_
 
 Lumobo is a photo editor that works entirely on your device.
 
 **What Lumobo collects:** nothing. Lumobo has no accounts, no analytics, no ads and no crash reporting, and it does not request internet access, so it cannot send anything anywhere.
 
-**Your photos.** Lumobo asks for permission to read the photos on your device so it can show your library and open photos for editing. Photos are only read and processed on your phone. Edited photos are saved to your device's gallery (in the *Lumobo* album). Exported and shared photos keep only the original photo's camera settings (focal length, aperture, shutter speed, ISO and similar). Its date and time, location and the phone's name are left out unless you turn them on in Settings → Photo data; then that information is copied from the original into the exported photo.
+**Your photos.** Lumobo asks for permission to read the photos on your device so it can show your library and open photos for editing. Photos are only read and processed on your phone. Edited photos are saved to your device's gallery (in the *Lumobo* album). Photos you edit in Laboratory are also copied, unchanged, to Documents/Lumobo/Originals on your device, so a project still opens if you delete the photo from your gallery; a copy is removed when its project is deleted for good. Exported and shared photos keep the original photo's camera settings (focal length, aperture, shutter speed, ISO and similar), its location and the phone's name; its date and time are left out. You can turn each of these on or off in Settings → Photo data kept in exports; what is on is copied from the original into the exported photo.
 
 **Settings and saved looks** are stored only in the app's private storage on your device. Uninstalling the app removes them.
 

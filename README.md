@@ -8,7 +8,7 @@
 <h3 align="center">The HDR film lab in your pocket</h3>
 
 <p align="center">
-  125 film looks, light effects that find the real lights in your photo, and a full Ultra HDR editor for Android.<br>
+  125+ film looks, light effects that find the real lights in your photo, and a full Ultra HDR editor for Android.<br>
   Runs entirely on your phone: <b>no internet permission, no account, no ads, 3&nbsp;MB.</b>
 </p>
 
@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 10+">
   <img src="https://img.shields.io/badge/Ultra%20HDR-Android%2014%2B-E8A23A?style=flat-square" alt="Ultra HDR on Android 14+">
   <img src="https://img.shields.io/badge/internet-none-success?style=flat-square" alt="No internet permission">
-  <img src="https://img.shields.io/badge/looks-125-E8A23A?style=flat-square" alt="125 looks">
+  <img src="https://img.shields.io/badge/looks-125%2B-E8A23A?style=flat-square" alt="125+ looks">
   <img src="https://img.shields.io/badge/size-3%20MB-5586A4?style=flat-square" alt="3 MB">
   <img src="https://img.shields.io/badge/price-free-success?style=flat-square" alt="Free">
 </p>
@@ -29,7 +29,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-255"><b>What's new</b></a> ·
+  <a href="#whats-new-in-256"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -40,7 +40,7 @@
 <p align="center">
   <img src="docs/play/1.jpg" width="24%" alt="Real light. Real film.">
   <img src="docs/play/2.jpg" width="24%" alt="Any photo, developed like film: Velvia before and after">
-  <img src="docs/play/3.jpg" width="24%" alt="125 looks, modelled like film">
+  <img src="docs/play/3.jpg" width="24%" alt="125+ looks, modelled like film">
   <img src="docs/play/4.jpg" width="24%" alt="It reads the HDR in your photo">
   <img src="docs/play/5.jpg" width="24%" alt="Add light where you want it: the light editor and lens flare">
   <img src="docs/play/6.jpg" width="24%" alt="Pro tools built in: curves and remove">
@@ -60,7 +60,7 @@
 <td width="50%" valign="top">
 
 **Film**
-- [125 looks in 13 families](#film-simulations): Fujifilm, Kodak, CineStill, Polaroid, Ilford, Ricoh GR, Lomography, Agfa, classic cameras, iPhone, Vivo, OPPO and moody Vibes
+- [125+ looks in 13 families](#film-simulations): Fujifilm, Kodak, CineStill, Polaroid, Ilford, Ricoh GR, Lomography, Agfa, classic cameras, iPhone, Vivo, OPPO and moody Vibes
 - Each look is a film model, not a filter: tone curve, hue bands, dye density, lab scan
 - Grain, halation and bloom per film; save your own as **My looks**
 
@@ -110,7 +110,16 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.5.5
+## What's new in 2.5.6
+
+**2.5.6** brings photo details, a full-quality Laboratory and smoother skies.
+
+- **Photo details.** Swipe up on a photo in Library or Developed, or tap Info: the photo slides up and its camera, exposure, file and place details come up underneath, with the film and edits for Lumobo photos.
+- **Laboratory keeps your photo.** Each project keeps an exact, full-quality copy, so it still opens after you delete the photo from your gallery. The copies live in Documents/Lumobo/Originals, not in app data, so Lumobo stays small in Android's settings.
+- **Smoother skies.** Smooth gradients clears banding in night skies and keeps fine detail, and films no longer band strong blues.
+- **Best-quality exports.** JPEG 100 by default, with an HDR gain map at half the photo's size, as the camera makes it.
+- **New defaults** for new installs: pitch-black dark theme, the Lumobo accent, film character Off, HDR view off, and exports keep the location and phone name.
+- **Fixes.** No rings round small lights on edited SDR photos, Developed previews update after you edit again, photos open about a third faster, and Laboratory marks exported projects with a small Developed tag.
 
 **2.5.5** fixes exporting and sharing 200 MP photos: they develop at 50 MP instead of running out of memory.
 
@@ -149,7 +158,7 @@
 
 ## Film simulations
 
-**125 looks in 13 families**, from slide and negative stocks to cinema, instant, black & white, compact cameras and phone styles. They aren't filters: each look is a small model of how a film responds to light.
+**125+ looks in 13 families**, from slide and negative stocks to cinema, instant, black & white, compact cameras and phone styles. They aren't filters: each look is a small model of how a film responds to light.
 
 ### The film model
 
@@ -591,7 +600,7 @@ Paint over what you don't want and it's filled in from its surroundings: in the 
 - **The whole undo history is kept**, named and dated, across restarts. A slider drag is one step.
 - **Edit again** any exported photo: its recipe travels inside the file. Update it or export a copy.
 - **Back up and restore** settings, looks and projects with their history to one file.
-- **Private exports.** Date, location and phone name are left out unless you turn them on.
+- **You choose the photo data in exports.** Camera settings, location and phone name are kept and the date is left out, each one a switch.
 - **Light, dark and pitch-black themes**, Material You or seven accents.
 
 ### Fast on older phones
