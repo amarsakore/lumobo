@@ -29,7 +29,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-253"><b>What's new</b></a> ·
+  <a href="#whats-new-in-255"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -110,9 +110,11 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.5.4
+## What's new in 2.5.5
 
-Made fast and smooth on older phones. Measured on a Redmi Note 11 (Snapdragon 680), [details below](#fast-on-older-phones).
+**2.5.5** fixes exporting and sharing 200 MP photos: they develop at 50 MP instead of running out of memory.
+
+**2.5.4** made Lumobo fast and smooth on older phones. Measured on a Redmi Note 11 (Snapdragon 680), [details below](#fast-on-older-phones).
 
 - **Opens about twice as fast.** A project shows its first frame in about half a second, down from 1.1–1.5 s.
 - **Smooth editing.** Sliders, wheels and brushes stay fluid, and zooming in sharpens to full detail.
