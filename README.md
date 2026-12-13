@@ -8,7 +8,7 @@
 <h3 align="center">The HDR film lab in your pocket</h3>
 
 <p align="center">
-  125+ film looks, light effects that find the real lights in your photo, and a full Ultra HDR editor for Android.<br>
+  140+ film looks, light effects that find the real lights in your photo, and a full Ultra HDR editor for Android.<br>
   Runs entirely on your phone: <b>no internet permission, no account, no ads, 3&nbsp;MB.</b>
 </p>
 
@@ -21,7 +21,7 @@
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 10+">
   <img src="https://img.shields.io/badge/Ultra%20HDR-Android%2014%2B-E8A23A?style=flat-square" alt="Ultra HDR on Android 14+">
   <img src="https://img.shields.io/badge/internet-none-success?style=flat-square" alt="No internet permission">
-  <img src="https://img.shields.io/badge/looks-125%2B-E8A23A?style=flat-square" alt="125+ looks">
+  <img src="https://img.shields.io/badge/looks-140%2B-E8A23A?style=flat-square" alt="140+ looks">
   <img src="https://img.shields.io/badge/size-3%20MB-5586A4?style=flat-square" alt="3 MB">
   <img src="https://img.shields.io/badge/price-free-success?style=flat-square" alt="Free">
 </p>
@@ -29,7 +29,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-256"><b>What's new</b></a> ·
+  <a href="#whats-new-in-257"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -60,7 +60,7 @@
 <td width="50%" valign="top">
 
 **Film**
-- [125+ looks in 13 families](#film-simulations): Fujifilm, Kodak, CineStill, Polaroid, Ilford, Ricoh GR, Lomography, Agfa, classic cameras, iPhone, Vivo, OPPO and moody Vibes
+- [140+ looks in 14 families](#film-simulations): Fujifilm, Kodak, CineStill, Polaroid, Ilford, Ricoh GR, Lomography, Agfa, classic cameras, iPhone, Vivo, OPPO, moody Vibes and game-style Creative looks
 - Each look is a film model, not a filter: tone curve, hue bands, dye density, lab scan
 - Grain, halation and bloom per film; save your own as **My looks**
 
@@ -104,15 +104,27 @@
 | **Adding a light** | A sticker on top | A [light editor](#edit-lights): the light you tap in is treated like a real one, so stars, streaks, glow *and* flare respond to it. |
 | **Lens flare** | Stamped images | Ghost colours [computed from the physics](#lens-flare) of lens coatings. Move the light and the colours shift, as in glass. |
 | **HDR** | Edit in SDR, lose the HDR | Edit, view and export in **Ultra HDR**. The light your effects add shines above white too. |
+| **Saving** | Re-compressed, colour halved, wide colour clipped | **Full-colour 4:4:4** JPEGs, Display P3 photos kept in P3, and an unedited photo saved is the exact original. |
 | **Pulling exposure down** | Clipped skies turn flat grey | Clipped light is [held back from the gain map](#editing-in-hdr), and darkening always darkens. |
 | **Removing an object** | Fixes the picture only | Fills the **HDR gain map as well**, so a removed lamp stops glowing on an HDR screen. |
 | **Film looks** | One filter over everything | A [film model](#the-film-model) per stock: tone curve, hue bands, dye density, lab scan, grain and halation. |
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.5.6
+## What's new in 2.5.7
 
-**2.5.6** brings photo details, a full-quality Laboratory and smoother skies.
+**2.5.7** saves your photos at full quality and adds game-style looks.
+
+- **Full-colour saving.** Edited photos are saved as full-colour (4:4:4) JPEGs: every pixel keeps its colour, where Android's own encoder halves it. Display P3 photos are edited and saved in P3, so no colour is clipped.
+- **The exact original.** Saving a photo you haven't changed gives you the original picture itself, not a re-compressed copy.
+- **The camera's own HDR.** When your edit adds no light, the photo keeps the HDR gain map the camera made. Lens › Show HDR gain map shows the map that will be saved.
+- **Creative.** 16 game-style looks: cartoon and cel shading, 8- and 16-bit palettes, a green handheld screen, neon nights, foggy horror, thermal and night vision.
+- **Effects follow the crop.** Vignette, light leaks, lens effects and grain are placed in the crop while you crop, as they will be saved.
+- **Date stamp size**, from half to twice the usual.
+- **Foldables and tablets.** The editor picks the layout that shows your photo biggest, sliders pair up on wide panels, and the looks fill the side panel as a grid. The viewer fits a foldable's narrow cover screen.
+- **As fast as before** on older phones, measured on a Redmi Note 11.
+
+**2.5.6** brought photo details, a full-quality Laboratory and smoother skies.
 
 - **Photo details.** Swipe up on a photo in Library or Developed, or tap Info: the photo slides up and its camera, exposure, file and place details come up underneath, with the film and edits for Lumobo photos.
 - **Laboratory keeps your photo.** Each project keeps an exact, full-quality copy, so it still opens after you delete the photo from your gallery. The copies live in Documents/Lumobo/Originals, not in app data, so Lumobo stays small in Android's settings.
@@ -158,7 +170,7 @@
 
 ## Film simulations
 
-**125+ looks in 13 families**, from slide and negative stocks to cinema, instant, black & white, compact cameras and phone styles. They aren't filters: each look is a small model of how a film responds to light.
+**140+ looks in 14 families**, from slide and negative stocks to cinema, instant, black & white, compact cameras, phone styles and game-style Creative looks. They aren't filters: each look is a small model of how a film responds to light.
 
 ### The film model
 
@@ -210,6 +222,31 @@ The grids show colour only; grain, halation, lens effects and frames come on top
 | **Faded Memory** | `FM` | A print left in the sun. Washed, creamy and nostalgic. |
 | **Rose Film** | `RF` | Experimental stock with rosy highlights and cool shadows. |
 | **Noir** | `NOIR` | Hard-boiled black & white with glowing highlights. |
+
+</details>
+
+<details>
+<summary><b>Creative: game-style looks</b> · 16 looks</summary>
+<br>
+
+| Look | Code | Character |
+|---|---|---|
+| **Toon Pop** | `TOON` | A bright cartoon platformer. Candy colours, flat soft shading, blue skies. |
+| **Cel Shaded** | `CEL` | Comic-book shading in four flat tones, with inky shadows. |
+| **8-Bit** | `8BIT` | An old console's palette: four levels a channel, sixty-four colours. |
+| **16-Bit** | `16B` | The next console up: eight levels a channel, richer but still stepped. |
+| **Pocket Green** | `PKT` | A handheld's four shades of olive green. |
+| **Sunbaked City** | `SUN` | An open-world crime game at golden hour. Hot amber light, teal shade, hard contrast. |
+| **Synthwave** | `SYN` | An eighties arcade night. Purple shadows, hot pink light, neon glow. |
+| **Cyber Neon** | `CYB` | A rain-soaked future city. Acid-yellow light, cyan shadows, split colour fringes. |
+| **Fantasy Realm** | `FAN` | A role-playing world. Lush greens, golden light and a magic glow. |
+| **Arcade Racer** | `ARC` | A sunny racing game. Deep blue sky, vivid paint, a bright glare. |
+| **Dread** | `DRD` | Survival horror. Sickly green, drained colour, darkness closing in. |
+| **Foggy Town** | `FOG` | A town lost in white fog. Washed out, quiet and uneasy. |
+| **Wasteland** | `WST` | After the end of the world. Dust, rust and a bleached sun. |
+| **Tactical** | `TAC` | A military shooter. Cold steel greys, hard contrast, a hint of warmth in the light. |
+| **Thermal** | `THM` | A heat camera's iron colours: cold blue to white hot. |
+| **Night Vision** | `NV` | Through the goggles. Phosphor green, glowing lights and heavy noise. |
 
 </details>
 
@@ -607,7 +644,7 @@ Paint over what you don't want and it's filled in from its surroundings: in the 
 
 Lumobo is tuned on a Redmi Note 11 (Snapdragon 680, Adreno 610), a 2022 phone, with 12 MP Ultra HDR photos.
 
-- **A decode across every core.** A camera JPEG is decoded at the nearest power-of-two size in its own colour space (often Display P3). One pass then turns it upright, scales it to the working size and converts it to sRGB, split into bands across all cores. The Ultra HDR gain map is carried along. This is about twice as fast as Android's ImageDecoder, which converts colour on a single core.
+- **A decode across every core.** A camera JPEG is decoded at the nearest power-of-two size in its own colour space (often Display P3). One pass then turns it upright and scales it to the working size, split into bands across all cores; its colours stay in the photo's own space, so a P3 photo is edited in P3. Each look is baked once for P3, so this costs nothing per frame. The Ultra HDR gain map is carried along. This is about twice as fast as Android's ImageDecoder, which converts colour on a single core.
 - **A preview cache.** The working copy of recently opened photos is kept as raw pixels with its gain map, checked against the file's size and change time. On reopen it is memory-mapped back, so a project skips the JPEG decode entirely.
 - **Everything at once on open.** The recipe, the undo history, the capture date and the thumbnail load in parallel. The picture goes to the GPU straight from the background thread, and the last tile you saw shows at once from memory while the first frame renders.
 - **Light analysis off the critical path.** The light map, which finds real lights in the gain map, is built on its own thread with parallel row passes, lookup tables instead of power functions, and quickselect instead of sorting. The first frame doesn't wait for it.
