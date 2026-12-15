@@ -13,10 +13,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/amarsakore/lumobo/releases/latest"><b>Download Lumobo.apk</b></a> · free · Android 10 or newer
+  <a href="https://play.google.com/store/apps/details?id=app.lumobo"><b>Get it on Google Play</b></a> · <a href="https://github.com/amarsakore/lumobo/releases/latest"><b>Download Lumobo.apk</b></a> · free · Android 10 or newer
 </p>
 
 <p align="center">
+  <a href="https://play.google.com/store/apps/details?id=app.lumobo"><img src="https://img.shields.io/badge/Google%20Play-get%20it-01875F?style=flat-square&logo=googleplay&logoColor=white" alt="Get it on Google Play"></a>
   <a href="https://github.com/amarsakore/lumobo/releases/latest"><img src="https://img.shields.io/github/v/release/amarsakore/lumobo?label=download&color=3C7BC0&style=flat-square" alt="Download"></a>
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 10+">
   <img src="https://img.shields.io/badge/Ultra%20HDR-Android%2014%2B-E8A23A?style=flat-square" alt="Ultra HDR on Android 14+">
@@ -687,7 +688,11 @@ flowchart TD
 
 ## Install
 
-Download `Lumobo.apk` from the [latest release](https://github.com/amarsakore/lumobo/releases/latest) and open it on your phone (allow installs from your browser or file manager when asked). Android 10 or newer with OpenGL ES 3.0; HDR viewing and Ultra HDR export need Android 14 or newer.
+Get Lumobo on [Google Play](https://play.google.com/store/apps/details?id=app.lumobo); updates then arrive through the Play Store.
+
+Or download `Lumobo.apk` from the [latest release](https://github.com/amarsakore/lumobo/releases/latest) and open it on your phone (allow installs from your browser or file manager when asked). The Play and GitHub versions are signed with different keys, so Android won't update one with the other: to switch, uninstall the one you have first.
+
+Android 10 or newer with OpenGL ES 3.0; HDR viewing and Ultra HDR export need Android 14 or newer.
 
 Lumobo collects nothing and has no internet access: see the [privacy policy](PRIVACY.md).
 
