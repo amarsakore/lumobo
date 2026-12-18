@@ -30,7 +30,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-257"><b>What's new</b></a> ·
+  <a href="#whats-new-in-258"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -69,7 +69,7 @@
 <td width="50%" valign="top">
 
 **Light**
-- Finds the [real lights](#finding-the-lights) in the photo's HDR data: stars, streaks and glow land only where light is
+- Finds the [real lights](#finding-the-lights) in the photo's HDR data: stars, streaks and glow land only where light is, and **Light map** shows that light in colour
 - [Light editor](#edit-lights): tap to add a light anywhere, and every effect treats it as real
 - [Lens flare](#lens-flare) from lens-coating physics, 19 [lens recipes](#lens-recipes), six [glows](#glow)
 
@@ -112,9 +112,16 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.5.7
+## What's new in 2.5.8
 
-**2.5.7** saves your photos at full quality and adds game-style looks.
+**2.5.8** shows your photo's HDR light as a light map.
+
+- **Light map.** Next to Edit lights in Lens, Glow and Flare: the photo dims to grey and its HDR light shows in colour, purple where a little shines above white, through orange to white-hot where most. It's the light the saved photo carries above the camera's lift of the whole picture, plus the light your stars, glow and flare add. It stays on while you zoom in and while you move between Lens, Glow and Flare.
+- **Flare.** Reset light, which takes the flare back to the photo's brightest light, shows once you've placed a light.
+- **Creative last.** The game-style looks now come after the film and phone families.
+- **Smaller.** The app is about 8% smaller, built with newer tools, and every photo develops exactly as in 2.5.7.
+
+**2.5.7** brought full-quality saving and game-style looks.
 
 - **Full-colour saving.** Edited photos are saved as full-colour (4:4:4) JPEGs: every pixel keeps its colour, where Android's own encoder halves it. Display P3 photos are edited and saved in P3, so no colour is clipped.
 - **The exact original.** Saving a photo you haven't changed gives you the original picture itself, not a re-compressed copy.
@@ -223,31 +230,6 @@ The grids show colour only; grain, halation, lens effects and frames come on top
 | **Faded Memory** | `FM` | A print left in the sun. Washed, creamy and nostalgic. |
 | **Rose Film** | `RF` | Experimental stock with rosy highlights and cool shadows. |
 | **Noir** | `NOIR` | Hard-boiled black & white with glowing highlights. |
-
-</details>
-
-<details>
-<summary><b>Creative: game-style looks</b> · 16 looks</summary>
-<br>
-
-| Look | Code | Character |
-|---|---|---|
-| **Toon Pop** | `TOON` | A bright cartoon platformer. Candy colours, flat soft shading, blue skies. |
-| **Cel Shaded** | `CEL` | Comic-book shading in four flat tones, with inky shadows. |
-| **8-Bit** | `8BIT` | An old console's palette: four levels a channel, sixty-four colours. |
-| **16-Bit** | `16B` | The next console up: eight levels a channel, richer but still stepped. |
-| **Pocket Green** | `PKT` | A handheld's four shades of olive green. |
-| **Sunbaked City** | `SUN` | An open-world crime game at golden hour. Hot amber light, teal shade, hard contrast. |
-| **Synthwave** | `SYN` | An eighties arcade night. Purple shadows, hot pink light, neon glow. |
-| **Cyber Neon** | `CYB` | A rain-soaked future city. Acid-yellow light, cyan shadows, split colour fringes. |
-| **Fantasy Realm** | `FAN` | A role-playing world. Lush greens, golden light and a magic glow. |
-| **Arcade Racer** | `ARC` | A sunny racing game. Deep blue sky, vivid paint, a bright glare. |
-| **Dread** | `DRD` | Survival horror. Sickly green, drained colour, darkness closing in. |
-| **Foggy Town** | `FOG` | A town lost in white fog. Washed out, quiet and uneasy. |
-| **Wasteland** | `WST` | After the end of the world. Dust, rust and a bleached sun. |
-| **Tactical** | `TAC` | A military shooter. Cold steel greys, hard contrast, a hint of warmth in the light. |
-| **Thermal** | `THM` | A heat camera's iron colours: cold blue to white hot. |
-| **Night Vision** | `NV` | Through the goggles. Phosphor green, glowing lights and heavy noise. |
 
 </details>
 
@@ -496,6 +478,31 @@ The grids show colour only; grain, halation, lens effects and frames come on top
 | **Cold Flash CCD** | `CFC` | An early-2000s CCD camera with its flash: cool, crisp and contrasty, a cyan tint. |
 | **Warm Flash CCD** | `WFC` | An early-2000s CCD camera with its flash, warm: yellow light, punchy colour, bright faces. |
 | **XPAN** | `XPC` | XPAN mode, after the panoramic film camera: warm, contrasty slide-film colour. |
+
+</details>
+
+<details>
+<summary><b>Creative: game-style looks</b> · 16 looks</summary>
+<br>
+
+| Look | Code | Character |
+|---|---|---|
+| **Toon Pop** | `TOON` | A bright cartoon platformer. Candy colours, flat soft shading, blue skies. |
+| **Cel Shaded** | `CEL` | Comic-book shading in four flat tones, with inky shadows. |
+| **8-Bit** | `8BIT` | An old console's palette: four levels a channel, sixty-four colours. |
+| **16-Bit** | `16B` | The next console up: eight levels a channel, richer but still stepped. |
+| **Pocket Green** | `PKT` | A handheld's four shades of olive green. |
+| **Sunbaked City** | `SUN` | An open-world crime game at golden hour. Hot amber light, teal shade, hard contrast. |
+| **Synthwave** | `SYN` | An eighties arcade night. Purple shadows, hot pink light, neon glow. |
+| **Cyber Neon** | `CYB` | A rain-soaked future city. Acid-yellow light, cyan shadows, split colour fringes. |
+| **Fantasy Realm** | `FAN` | A role-playing world. Lush greens, golden light and a magic glow. |
+| **Arcade Racer** | `ARC` | A sunny racing game. Deep blue sky, vivid paint, a bright glare. |
+| **Dread** | `DRD` | Survival horror. Sickly green, drained colour, darkness closing in. |
+| **Foggy Town** | `FOG` | A town lost in white fog. Washed out, quiet and uneasy. |
+| **Wasteland** | `WST` | After the end of the world. Dust, rust and a bleached sun. |
+| **Tactical** | `TAC` | A military shooter. Cold steel greys, hard contrast, a hint of warmth in the light. |
+| **Thermal** | `THM` | A heat camera's iron colours: cold blue to white hot. |
+| **Night Vision** | `NV` | Through the goggles. Phosphor green, glowing lights and heavy noise. |
 
 </details>
 
