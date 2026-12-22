@@ -30,7 +30,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-258"><b>What's new</b></a> ·
+  <a href="#whats-new-in-259"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -112,7 +112,17 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.5.8
+## What's new in 2.5.9
+
+**2.5.9** is a bug-fix release: safer projects, and lens effects that clean up after themselves.
+
+- **Picks up where you left off.** If Android closes the app in the background, your edit comes back when you return, with its undo steps.
+- **Lens effects.** Changing or removing a lens takes away the vignette, bloom and colour fringing it brought along. Values you set yourself stay.
+- **Resize.** The size it shows includes the frame, so it's the size of the saved photo.
+- **Safer saving.** A new project's first edits could be lost while its original was still being copied, and one damaged saved look could take the others with it. Neither can happen now.
+- **Truer star colours.** On Display P3 photos, stars take the colour of the light they sit on more exactly. Everything else develops as in 2.5.8.
+- **HDR files.** Saved photos now list the exact size of each picture inside them, for apps that check it.
+- **Fewer crashes.** Fixes in curves, crop, sharing and deleting, and clearer labels for TalkBack.
 
 **2.5.8** shows your photo's HDR light as a light map.
 
