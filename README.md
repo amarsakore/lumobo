@@ -114,15 +114,20 @@
 
 ## What's new in 2.5.9
 
-**2.5.9** is a bug-fix release: safer projects, and lens effects that clean up after themselves.
+**2.5.9** is a bug-fix release: safer projects, lens effects that clean up after themselves, better haptics, and buttons that are harder to hit by mistake.
 
-- **Picks up where you left off.** If Android closes the app in the background, your edit comes back when you return, with its undo steps.
-- **Lens effects.** Changing or removing a lens takes away the vignette, bloom and colour fringing it brought along. Values you set yourself stay.
-- **Resize.** The size it shows includes the frame, so it's the size of the saved photo.
-- **Safer saving.** A new project's first edits could be lost while its original was still being copied, and one damaged saved look could take the others with it. Neither can happen now.
+- **Picks up where you left off.** If Android closes the app in the background, your edit comes back when you return, with its undo steps, also for a photo shared from another app.
+- **Better haptics.** A light touch when you pick a film or an effect, undo, place a light or hold to compare, a firmer one at a slider's end or the photo's edge, and a clear buzz when an export is done or fails. Fast drags stay soft. Settings still has Off, Subtle and Every tap.
+- **Harder to hit the wrong button.** Every button in the editor's top bar has its own space, with the film's name in the middle and three buttons on each side. Reset all no longer sits beside Redo: it's in the export menu, with Full screen (on phones without HDR view, Full screen stays in the bar), and Undo brings everything back. While photos are selected, the gallery's top buttons step aside from Delete. Large text, narrow phones and landscape no longer cut off a button or a tool, and a film family or crop shape picked at the edge slides into view.
+- **See where your film is.** While you look through other film families, the one your film comes from keeps the accent colour.
+- **Your photo on a new phone.** After restoring a backup or moving to another phone, each project finds its own photo by name, date and size, and never opens another one in its place.
+- **Lens effects.** Changing or removing a lens takes away the vignette, bloom and colour fringing it brought along. Values you set yourself stay. A lens's own slider no longer disappears when you turn it to 0.
+- **Crop and Resize.** Each crop drag is one undo step, and leaving from Crop shows the new crop in Laboratory. Crop keeps your Blur and Pixelate settings. Resize counts the frame, so it shows the size of the saved photo.
+- **Undo and Discard.** Changes made while a project is still opening keep its history, and Discard changes brings back every step, also ones you had undone.
+- **Safer saving.** A new project's first edits, and your saved looks, can't get lost. An export that runs out of memory is tried again smaller instead of coming out black, and one that fails leaves nothing behind in the gallery.
 - **Truer star colours.** On Display P3 photos, stars take the colour of the light they sit on more exactly. Everything else develops as in 2.5.8.
 - **HDR files.** Saved photos now list the exact size of each picture inside them, for apps that check it.
-- **Fewer crashes.** Fixes in curves, crop, sharing and deleting, and clearer labels for TalkBack.
+- **Fixes.** Curves, sharing, the date stamp on photos without a date, the library after you change which photos Lumobo may see, and clearer labels for TalkBack.
 
 **2.5.8** shows your photo's HDR light as a light map.
 
