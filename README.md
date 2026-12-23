@@ -30,7 +30,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-259"><b>What's new</b></a> ·
+  <a href="#whats-new-in-260"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -63,7 +63,7 @@
 **Film**
 - [140+ looks in 14 families](#film-simulations): Fujifilm, Kodak, CineStill, Polaroid, Ilford, Ricoh GR, Lomography, Agfa, classic cameras, iPhone, Vivo, OPPO, moody Vibes and game-style Creative looks
 - Each look is a film model, not a filter: tone curve, hue bands, dye density, lab scan
-- Grain, halation and bloom per film; save your own as **My looks**
+- Grain, halation and bloom per film; keep your own looks and favourite films in **My looks**
 
 </td>
 <td width="50%" valign="top">
@@ -112,7 +112,19 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.5.9
+## What's new in 2.6.0
+
+**2.6.0** improves the sliders, and the film previews now follow your crop.
+
+- **Previews of your edit.** The small pictures of the films, your looks and the frames show the photo as you've edited it: cropped, turned, straightened, flipped, with rounded corners, and with what you removed or blurred.
+- **Better sliders.** Exposure, Temperature and Tint keep white white. Highlights and Shadows reach further and colours no longer go grey. Saturation, Vibrance and the Mixer keep the detail in strong colours, and Skin tone, Mixer and Grading keep their hue. HDR leaves black and white in place. Dehaze no longer tints white paper or leaves halos. Texture, Clarity, HDR and Contrast below 0 soften cleanly.
+- **Saved edits keep their look.** The new maths is for new edits. An edit you've already made develops as it did in 2.5.9.
+- **My looks and favourites in one place.** Hold a film to keep it in My looks, or to take it out. Hold a look to rename or delete it. Each saved look shows a preview on the photo you're editing.
+- **Compare.** The crop and the frame stay in place, so only the colours change back and forth.
+- **Flipped photos.** Stars, streaks and moving glow turn the right way on a flipped photo.
+- **Resize and Crop.** Fine detail stays smooth when you make a photo much smaller, and very wide photos crop correctly.
+- **Library.** When an album is no longer there, you see all your photos instead of an empty screen, and swiping the row of albums no longer changes tabs. On Android 10, Lumobo asks before it deletes a photo.
+- **Tidier and lighter.** Cards, titles and buttons line up, large text no longer hides a tool, and dragging a slider takes less work.
 
 **2.5.9** is a bug-fix release: safer projects, lens effects that clean up after themselves, better haptics, and buttons that are harder to hit by mistake.
 
