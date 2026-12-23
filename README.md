@@ -41,7 +41,7 @@
 <p align="center">
   <img src="docs/play/1.jpg" width="24%" alt="Real light. Real film.">
   <img src="docs/play/2.jpg" width="24%" alt="Any photo, developed like film: Velvia before and after">
-  <img src="docs/play/3.jpg" width="24%" alt="125+ looks, modelled like film">
+  <img src="docs/play/3.jpg" width="24%" alt="140+ looks, modelled like film">
   <img src="docs/play/4.jpg" width="24%" alt="It reads the HDR in your photo">
   <img src="docs/play/5.jpg" width="24%" alt="Add light where you want it: the light editor and lens flare">
   <img src="docs/play/6.jpg" width="24%" alt="Pro tools built in: curves and remove">
@@ -161,11 +161,11 @@
 
 **2.5.6** brought photo details, a full-quality Laboratory and smoother skies.
 
-- **Photo details.** Swipe up on a photo in Library or Developed, or tap Info: the photo slides up and its camera, exposure, file and place details come up underneath, with the film and edits for Lumobo photos.
+- **Photo details.** Swipe up on a photo in Library or Developed, or tap Info: the photo slides up and its camera, exposure and file details come up underneath, with the film and edits for Lumobo photos.
 - **Laboratory keeps your photo.** Each project keeps an exact, full-quality copy, so it still opens after you delete the photo from your gallery. The copies live in Documents/Lumobo/Originals, not in app data, so Lumobo stays small in Android's settings.
 - **Smoother skies.** Smooth gradients clears banding in night skies and keeps fine detail, and films no longer band strong blues.
 - **Best-quality exports.** JPEG 100 by default, with an HDR gain map at half the photo's size, as the camera makes it.
-- **New defaults** for new installs: pitch-black dark theme, the Lumobo accent, film character Off, HDR view off, and exports keep the location and phone name.
+- **New defaults** for new installs: pitch-black dark theme, the Lumobo accent, film character Off, HDR view off, and exports keep the phone name.
 - **Fixes.** No rings round small lights on edited SDR photos, Developed previews update after you edit again, photos open about a third faster, and Laboratory marks exported projects with a small Developed tag.
 
 **2.5.5** fixes exporting and sharing 200 MP photos: they develop at 50 MP instead of running out of memory.
@@ -512,6 +512,8 @@ The grids show colour only; grain, halation, lens effects and frames come on top
 <summary><b>Creative: game-style looks</b> · 16 looks</summary>
 <br>
 
+<img src="docs/examples/grid-creative.jpg" alt="Creative" width="100%">
+
 | Look | Code | Character |
 |---|---|---|
 | **Toon Pop** | `TOON` | A bright cartoon platformer. Candy colours, flat soft shading, blue skies. |
@@ -576,6 +578,8 @@ flowchart TD
 
 <sub>Three photos and their light maps. Sunlit glass and petals glow; blue sky and white paint mostly don't.</sub>
 
+**Light map**, in Lens, Glow and Flare, shows this on your own photo, together with the light your effects add.
+
 ### Editing in HDR
 
 - **View.** The editor and viewer switch the window to HDR (Android 14+). Every preview carries the edited photo's own gain map, rendered by a second GPU pass. One button turns HDR view off.
@@ -618,7 +622,7 @@ Ghosts, size, glare, halo ring, rainbow, coating colour and aperture blades are 
 | **Motion** | Light trails off one side, as from a moving camera. |
 | **Streak** | Streaks through point lights, both ways. |
 
-**SHOW** previews only the light that glows, so Range and Spread can be set exactly.
+**Show glow only** previews just the light that glows, so Range and Spread can be set exactly.
 
 ### Lens recipes
 
@@ -647,7 +651,7 @@ Stars and streaks have **Glint**, **Threshold**, **Star size**, **Rainbow**, **R
 **Color** · temperature, tint, vibrance, saturation, skin tone, 8-band mixer, grading wheels  
 **Effects** · grain (amount, size, colour), halation, bloom, vignette, aberration, light leaks  
 **Detail** · texture, clarity, sharpen, dehaze, HDR, smooth gradients  
-**Lens** · 19 recipes, six glows, five flares, light editor  
+**Lens** · 19 recipes, six glows, five flares, light editor, light map  
 **Tools** · crop, straighten, perspective, corners, resize, remove, blur, pixelate  
 **Finish** · seven frames, date stamp, My looks
 
@@ -672,7 +676,7 @@ Paint over what you don't want and it's filled in from its surroundings: in the 
 - **The whole undo history is kept**, named and dated, across restarts. A slider drag is one step.
 - **Edit again** any exported photo: its recipe travels inside the file. Update it or export a copy.
 - **Back up and restore** settings, looks and projects with their history to one file.
-- **You choose the photo data in exports.** Camera settings, location and phone name are kept and the date is left out, each one a switch.
+- **You choose the photo data in exports.** Camera settings and the phone's name are kept and the date is left out, each one a switch. Android hides where a gallery photo was taken unless an app asks for an extra permission. Lumobo doesn't, so exports leave the place out.
 - **Light, dark and pitch-black themes**, Material You or seven accents.
 
 ### Fast on older phones
@@ -684,7 +688,7 @@ Lumobo is tuned on a Redmi Note 11 (Snapdragon 680, Adreno 610), a 2022 phone, w
 - **Everything at once on open.** The recipe, the undo history, the capture date and the thumbnail load in parallel. The picture goes to the GPU straight from the background thread, and the last tile you saw shows at once from memory while the first frame renders.
 - **Light analysis off the critical path.** The light map, which finds real lights in the gain map, is built on its own thread with parallel row passes, lookup tables instead of power functions, and quickselect instead of sorting. The first frame doesn't wait for it.
 - **Shaders compiled at launch.** Android drops its shader cache on every app update. Lumobo compiles the GPU programs your recent projects need while the app starts, so opening one doesn't stall on the compiler.
-- **Film strip from colour tables.** Each film preview is a 17³ 3D LUT applied with trilinear interpolation. Each pixel's lattice cell and weights are worked out once and shared by every look, and the tiles are spread across cores.
+- **Film strip from colour tables.** The previews show the photo as you've cropped and retouched it. Each film is a 17³ 3D LUT applied with trilinear interpolation. Each pixel's lattice cell and weights are worked out once and shared by every look, and the tiles are spread across cores.
 - **Rendering that leaves room for the screen.** The editor renders on a low-priority GL context, in bands with a flush between them, so the phone's own drawing and touch handling get in between. Frames are half-size while a slider moves and full-size when it stops. Zooming in develops a sharper copy at the size the zoom needs, capped by the phone's memory and to about half a second of its GPU time.
 - **Compiled ahead of time.** A baseline profile ships with the app, so it runs compiled code from the first launch instead of warming up over days.
 
