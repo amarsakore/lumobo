@@ -30,7 +30,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-260"><b>What's new</b></a> ·
+  <a href="#whats-new-in-261"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -112,7 +112,17 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.6.0
+## What's new in 2.6.1
+
+**2.6.1** fixes a crash when the phone's storage is full, and makes zooming, comparing and selecting smoother.
+
+- **Full storage.** Picking a film with no space left on the phone closed the app. Now Lumobo tells you, your edits wait, and they're saved as soon as there's room. When an export doesn't fit, the message says so in plain words and nothing half-finished is left in your gallery.
+- **Sharp sooner when you zoom in.** The first look up close still reads the whole photo. After that it's kept while you're zoomed in, so each change turns sharp almost at once instead of the photo being read again every time.
+- **Select many photos at once.** In Laboratory, Developed and the bin, hold a photo and slide over the others. At the edge of the screen the grid scrolls on by itself.
+- **Back to where you were.** Closing a photo returns you to it in the grid, also after you've swiped on to others. The album you picked stays in view.
+- **Zoom and compare.** A double tap glides in on the spot you tapped, and marks on the photo stay in place. A slow pinch no longer flashes the original. While you hold to compare, you can move around the photo.
+- **Auto follows your crop.** Auto in Light measures only the part you kept, so a bright sky you cropped away no longer darkens the rest.
+- **Easier to read and use.** With large text, tab and crop names shrink to fit instead of being cut off. In Settings you can tap anywhere on a row, and screen readers get clearer names for photos and buttons.
 
 **2.6.0** improves the sliders, and the film previews now follow your crop.
 
