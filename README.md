@@ -19,6 +19,7 @@
 <p align="center">
   <a href="https://buymeacoffee.com/amarsakore"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-worldwide-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=white" alt="Buy me a coffee, from any country"></a>
   <a href="https://github.com/amarsakore/amarsakore#lumobo"><img src="https://img.shields.io/badge/Donate-UPI%2C%20India-0B7A3E?style=for-the-badge" alt="Donate by UPI, from India"></a>
+  <a href="https://github.com/sponsors/amarsakore"><img src="https://img.shields.io/badge/GitHub%20Sponsors-opening%20soon-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="GitHub Sponsors, opening soon"></a>
 </p>
 
 <p align="center">
