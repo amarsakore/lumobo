@@ -17,6 +17,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/amarsakore/amarsakore#lumobo"><img src="https://img.shields.io/badge/Donate-UPI%2C%20India-0B7A3E?style=for-the-badge" alt="Donate by UPI, from India"></a>
+</p>
+
+<p align="center">
   <a href="https://play.google.com/store/apps/details?id=app.lumobo"><img src="https://img.shields.io/badge/Google%20Play-get%20it-01875F?style=flat-square&logo=googleplay&logoColor=white" alt="Get it on Google Play"></a>
   <a href="https://github.com/amarsakore/lumobo/releases/latest"><img src="https://img.shields.io/github/v/release/amarsakore/lumobo?label=download&color=3C7BC0&style=flat-square" alt="Download"></a>
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 10+">
