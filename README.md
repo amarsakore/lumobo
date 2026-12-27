@@ -36,7 +36,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-261"><b>What's new</b></a> ·
+  <a href="#whats-new-in-270"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -76,7 +76,7 @@
 
 **Light**
 - Finds the [real lights](#finding-the-lights) in the photo's HDR data: stars, streaks and glow land only where light is, and **Light map** shows that light in colour
-- [Light editor](#edit-lights): tap to add a light anywhere, and every effect treats it as real
+- [Light editor](#edit-lights): tap to add a light or sparkles anywhere, or to erase a light, and the effects treat it as real
 - [Lens flare](#lens-flare) from lens-coating physics, 19 [lens recipes](#lens-recipes), six [glows](#glow)
 
 </td>
@@ -118,7 +118,17 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.6.1
+## What's new in 2.7.0
+
+**2.7.0** gives you two kinds of light to add, and makes removing one a single tap.
+
+- **Light source.** In [Edit lights](#edit-lights), tap a lamp, a window or the sun and all of it glows as one light, in its own shape and colour, with one star. Before, a big light could break up into many small ones.
+- **Sparkles.** Tap a glint, a lamp or a leaf for dense rainbow rays with a white centre. No two rays or sparkles are quite alike in length or brightness, as with a real star filter.
+- **Erase a whole light.** The clearest lights get a small minus mark. Tap one and its star, glow and flare are gone, also for a light that was already in the photo. Lights without a mark can be tapped too, and the brush still works.
+- **A tidier light editor.** Light source, Sparkles and Erase are tabs, and the effects and sliders stay where they are in the Lens panel. Reset clears all your light edits. Back asks whether to save or discard them.
+- **Leave right after an export.** Back no longer asks what to do with your changes when you've just exported them. It still asks if you changed something since.
+- **Large text.** The last tab in a row is no longer cut off.
+- **Saved edits keep their look.** Lights you added before 2.7.0 stay as they were.
 
 **2.6.1** fixes a crash when the phone's storage is full, and makes zooming, comparing and selecting smoother.
 
@@ -609,7 +619,13 @@ flowchart TD
 
 ### Edit lights
 
-Open **Edit lights** from Lens or Glow, tap the top of a tower, a street lamp that was off, a candle. An added light gets its colour from the photo around it and joins the same list as the lights Lumobo found, so every effect treats it alike. Size goes from a quarter to four times the usual.
+Open **Edit lights** from Lens or Glow. There are three tabs:
+
+- **Light source.** Tap a lamp, a window or the sun, and Lumobo finds the whole light under your finger: its shape, size and colour. It glows as one and gets one star. Tap where there's no light, such as the top of a tower or a street lamp that was off, and you get a soft round one in the colour of the photo around it. It joins the lights Lumobo found, so stars, streaks, glow and flare all respond to it.
+- **Sparkles.** The bright points where you tap throw dense rainbow rays from a white centre. Each ray has its own length and each sparkle its own brightness. That depends only on where they are in the photo, so the export matches what you saw. They're too small to cause lens flare.
+- **Erase.** Tap a light to take away its star, glow and flare. The photo itself stays as it is. Or paint over an area with the brush.
+
+Drag a light to move it. Size goes from a quarter to four times the usual.
 
 ### Lens flare
 
