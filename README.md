@@ -49,7 +49,7 @@
   <img src="docs/play/2.jpg" width="24%" alt="Any photo, developed like film: Velvia before and after">
   <img src="docs/play/3.jpg" width="24%" alt="140+ looks, modelled like film">
   <img src="docs/play/4.jpg" width="24%" alt="It reads the HDR in your photo">
-  <img src="docs/play/5.jpg" width="24%" alt="Add light where you want it: the light editor and lens flare">
+  <img src="docs/play/5.jpg" width="24%" alt="Tap the sun, watch it shine: Sparkles in the light editor">
   <img src="docs/play/6.jpg" width="24%" alt="Pro tools built in: curves and remove">
   <img src="docs/play/7.jpg" width="24%" alt="Six kinds of glow">
   <img src="docs/play/8.jpg" width="24%" alt="Offline. Private. 3 MB.">
