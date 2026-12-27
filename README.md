@@ -36,7 +36,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-270"><b>What's new</b></a> ·
+  <a href="#whats-new-in-271"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -118,7 +118,13 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.7.0
+## What's new in 2.7.1
+
+**2.7.1** puts an added light right on the sun.
+
+- **On the sun, not beside it.** In a bright or hazy sky, the star of a [Light source](#edit-lights) could land next to the sun, because the sky around it counted as part of the light. Now Lumobo follows the light out from its brightest point and leaves the sky out, so the star sits on the sun, in the sun's own colour.
+- **Close is close enough.** A tap just beside the sun or a lamp means that light. A tap farther out in the sky adds a light exactly where you tapped, and the sun keeps its own star.
+- **Saved edits.** If a light you added in 2.7.0 missed the sun, its star moves onto it. Edits without added lights look the same as before.
 
 **2.7.0** gives you two kinds of light to add, and makes removing one a single tap.
 
@@ -621,7 +627,7 @@ flowchart TD
 
 Open **Edit lights** from Lens or Glow. There are three tabs:
 
-- **Light source.** Tap a lamp, a window or the sun, and Lumobo finds the whole light under your finger: its shape, size and colour. It glows as one and gets one star. Tap where there's no light, such as the top of a tower or a street lamp that was off, and you get a soft round one in the colour of the photo around it. It joins the lights Lumobo found, so stars, streaks, glow and flare all respond to it.
+- **Light source.** Tap a lamp, a window or the sun, and Lumobo finds the whole light under your finger, or just beside it: its shape, size and colour. It glows as one and gets one star. Tap where there's no light, such as a street lamp that was off, and you get a soft round one in the colour of the photo around it. It joins the lights Lumobo found, so stars, streaks, glow and flare all respond to it.
 - **Sparkles.** The bright points where you tap throw dense rainbow rays from a white centre. Each ray has its own length and each sparkle its own brightness. That depends only on where they are in the photo, so the export matches what you saw. They're too small to cause lens flare.
 - **Erase.** Tap a light to take away its star, glow and flare. The photo itself stays as it is. Or paint over an area with the brush.
 
