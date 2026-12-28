@@ -36,7 +36,7 @@
 <p align="center">
   <a href="#everything-it-does"><b>Features</b></a> ·
   <a href="#what-makes-it-different"><b>What's different</b></a> ·
-  <a href="#whats-new-in-271"><b>What's new</b></a> ·
+  <a href="#whats-new-in-272"><b>What's new</b></a> ·
   <a href="#film-simulations"><b>Film simulations</b></a> ·
   <a href="#hdr-explained"><b>HDR</b></a> ·
   <a href="#light-effects"><b>Lens &amp; light</b></a> ·
@@ -118,7 +118,16 @@
 | **Undo** | Gone when you close it | Every step, **named and dated**, kept with the project until you delete it. |
 | **Your photos** | Often need an account or a connection | The app has **no internet permission**. It can't send anything anywhere. |
 
-## What's new in 2.7.1
+## What's new in 2.7.2
+
+**2.7.2** makes adding and erasing lights work the way you'd expect.
+
+- **Erase any light, for good.** In [Edit lights](#edit-lights), a tap or the brush now clears everything that shines there: stars, sparkles, glow, flare, even a lit sign or a window. There's no limit on how many, and erasing one no longer makes others light up. If the brush only touches part of a star, the whole star goes.
+- **Every sparkle can be erased too.** With Every sparkle on, each bright speck gets its own minus mark.
+- **A tap never removes a light you added.** It adds one, or picks the one that's there. The picked light has a small × to take it away. Switching between Light source and Sparkles leaves the lights you've placed alone.
+- **Lights land where you tap.** A lamp or the sun still gets its star right in the centre. In a street full of cars the light stays on the car you tapped, and a big sign no longer turns into a white smear.
+- **You always see what you add.** Lights can go on an erased spot, and with no effect on, Twinkle comes on with the light.
+- **Saved edits.** Edits from 2.7.1 and before look the same until you change their lights again.
 
 **2.7.1** puts an added light right on the sun.
 
@@ -629,9 +638,9 @@ Open **Edit lights** from Lens or Glow. There are three tabs:
 
 - **Light source.** Tap a lamp, a window or the sun, and Lumobo finds the whole light under your finger, or just beside it: its shape, size and colour. It glows as one and gets one star. Tap where there's no light, such as a street lamp that was off, and you get a soft round one in the colour of the photo around it. It joins the lights Lumobo found, so stars, streaks, glow and flare all respond to it.
 - **Sparkles.** The bright points where you tap throw dense rainbow rays from a white centre. Each ray has its own length and each sparkle its own brightness. That depends only on where they are in the photo, so the export matches what you saw. They're too small to cause lens flare.
-- **Erase.** Tap a light to take away its star, glow and flare. The photo itself stays as it is. Or paint over an area with the brush.
+- **Erase.** Tap any light to take away its star, sparkle, glow and flare, or paint over several with the brush. The photo itself stays as it is. What you erase never makes the other lights stronger, and you can still add a light of your own there.
 
-Drag a light to move it. Size goes from a quarter to four times the usual.
+A tap adds a light, or picks the one that's there. Drag it to move it, or tap its × to remove it. Size goes from a quarter to four times the usual.
 
 ### Lens flare
 
